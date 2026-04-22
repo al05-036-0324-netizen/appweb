@@ -1,0 +1,1602 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --bg-primary: #f5f5f5;
+    --bg-secondary: #ffffff;
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --card-bg: #ffffff;
+    --card-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    --border-color: #ddd;
+    --badge-bg: #f0f0f0;
+    --button-bg: #007bff;
+    --button-hover: #0056b3;
+    --header-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --menu-bg: #ffffff;
+    --danger: #dc3545;
+    --text-white: #ffffff;
+    --text-dark: #333333;
+}
+
+[data-theme="dark"] {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2d2d2d;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --card-bg: #333333;
+    --card-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    --border-color: #404040;
+    --badge-bg: #404040;
+    --button-bg: #0056b3;
+    --button-hover: #004080;
+    --header-bg: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+    --menu-bg: #2d2d2d;
+    --text-white: #ffffff;
+    --text-dark: #333333;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding-top: 0;
+    margin: 0;
+}
+
+/* ===== BOTONES FLOTANTES ===== */
+.menu-toggle {
+    position: fixed !important;
+    top: 20px !important;
+    left: 20px !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: 2px solid white !important;
+    color: white !important;
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 50% !important;
+    font-size: 24px !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 999999 !important;
+    backdrop-filter: blur(5px) !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Botón de notificaciones - único en la derecha */
+.notificaciones-btn {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: 2px solid white !important;
+    color: white !important;
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 50% !important;
+    font-size: 20px !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 999999 !important;
+    backdrop-filter: blur(5px) !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2) !important;
+    transition: all 0.3s;
+}
+
+.notificaciones-btn.active {
+    background: var(--button-bg) !important;
+}
+
+.notificaciones-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #dc3545;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    border: 2px solid white;
+}
+
+/* Header */
+.main-header {
+    background: var(--header-bg);
+    color: white;
+    padding: 30px 20px 40px;
+    text-align: center;
+    margin-bottom: 30px;
+    border-radius: 0 0 30px 30px;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+.main-header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: white !important;
+}
+
+.main-header p {
+    font-size: 1.2em;
+    color: rgba(255,255,255,0.9) !important;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    color: var(--text-primary);
+    margin: 30px 0 20px;
+    font-size: 1.8em;
+}
+
+/* ===== MENÚ LATERAL ===== */
+.menu-sidebar {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 300px;
+    height: 100vh;
+    background: var(--menu-bg);
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    z-index: 1000000;
+    transition: left 0.3s ease;
+    overflow-y: auto;
+}
+
+.menu-sidebar.active {
+    left: 0;
+}
+
+.menu-header {
+    background: var(--header-bg);
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu-header h3 {
+    color: white !important;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-header h3 i {
+    color: white !important;
+}
+
+.close-menu {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white !important;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.close-menu:hover {
+    background: rgba(255,255,255,0.3);
+    transform: rotate(90deg);
+}
+
+.menu-items {
+    padding: 20px;
+}
+
+.menu-item {
+    width: 100%;
+    padding: 15px;
+    background: none;
+    border: none;
+    color: var(--text-primary) !important;
+    font-size: 16px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    transition: all 0.3s;
+}
+
+.menu-item i {
+    width: 24px;
+    font-size: 20px;
+    color: var(--button-bg) !important;
+}
+
+.menu-item:hover {
+    background: var(--badge-bg);
+}
+
+.menu-item.logout:hover {
+    background: var(--danger);
+    color: white !important;
+}
+
+.menu-item.logout:hover i {
+    color: white !important;
+}
+
+/* Botón de modo oscuro en el menú */
+.theme-menu-item {
+    background: none !important;
+}
+
+.theme-menu-item i {
+    color: var(--button-bg) !important;
+    transition: all 0.3s;
+}
+
+.theme-menu-item:hover {
+    background: var(--badge-bg) !important;
+}
+
+.theme-menu-item:hover i {
+    transform: rotate(360deg);
+}
+
+.menu-divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 15px 0;
+}
+
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 999999;
+    display: none;
+}
+
+.menu-overlay.active {
+    display: block;
+}
+
+/* Grid de negocios */
+.business-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin: 20px 0 40px;
+}
+
+.business-card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s;
+}
+
+.business-card:hover {
+    transform: translateY(-5px);
+}
+
+.business-image {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+}
+
+.business-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.business-image-placeholder {
+    width: 100%;
+    height: 180px;
+    background: var(--badge-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+}
+
+.business-content {
+    padding: 20px;
+}
+
+.business-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    background: var(--badge-bg);
+    border-radius: 5px;
+    font-size: 0.8em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: var(--text-primary) !important;
+}
+
+.business-name {
+    font-size: 1.3em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: var(--text-primary) !important;
+}
+
+.business-location {
+    color: var(--text-secondary) !important;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.business-location i {
+    color: var(--button-bg) !important;
+}
+
+.business-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-ver {
+    background: var(--badge-bg);
+    color: var(--text-primary) !important;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.3s;
+}
+
+.btn-ver:hover {
+    background: var(--button-bg);
+    color: white !important;
+}
+
+.btn-agendar {
+    background: var(--button-bg);
+    color: white !important;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.3s;
+}
+
+.btn-agendar:hover {
+    background: var(--button-hover);
+}
+
+/* Modales */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000001;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.modal-content {
+    background: var(--bg-secondary);
+    margin: 30px auto;
+    padding: 30px;
+    max-width: 500px;
+    border-radius: 10px;
+    position: relative;
+    color: var(--text-primary) !important;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.modal-lg {
+    max-width: 700px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.modal-header h2 {
+    color: var(--text-primary) !important;
+    font-size: 1.5em;
+}
+
+.modal-header h2 i {
+    color: var(--button-bg) !important;
+    margin-right: 10px;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--text-primary) !important;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+.close-modal:hover {
+    background: var(--badge-bg);
+}
+
+/* Formularios */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-primary) !important;
+    font-weight: bold;
+}
+
+.form-group label i {
+    color: var(--button-bg) !important;
+    margin-right: 5px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-primary);
+    color: var(--text-primary) !important;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--button-bg);
+}
+
+textarea.form-control {
+    height: 100px;
+    resize: vertical;
+}
+
+/* Upload de imagen */
+.image-upload-container {
+    width: 100%;
+    cursor: pointer;
+    margin-bottom: 5px;
+}
+
+.image-preview {
+    width: 100%;
+    height: 150px;
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    overflow: hidden;
+}
+
+.image-preview:hover {
+    border-color: var(--button-bg);
+    background: var(--badge-bg);
+}
+
+.image-preview i {
+    font-size: 40px;
+    color: var(--button-bg) !important;
+    margin-bottom: 10px;
+}
+
+.image-preview p {
+    color: var(--text-secondary) !important;
+}
+
+.image-preview.has-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-upload-input {
+    display: none;
+}
+
+/* Botones */
+.btn-save, .btn-add {
+    background: var(--button-bg);
+    color: white !important;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s;
+}
+
+.btn-save:hover, .btn-add:hover {
+    background: var(--button-hover);
+    transform: translateY(-2px);
+}
+
+.btn-delete {
+    background: var(--danger);
+    color: white !important;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s;
+}
+
+.btn-delete:hover {
+    background: #c82333;
+    transform: translateY(-2px);
+}
+
+/* Business list */
+.business-list {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    padding: 5px;
+}
+
+.business-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background: var(--bg-primary);
+    transition: all 0.3s;
+}
+
+.business-list-item:hover {
+    border-color: var(--button-bg);
+}
+
+.business-list-item-info h4 {
+    color: var(--text-primary) !important;
+    margin-bottom: 5px;
+}
+
+.business-list-item-info p {
+    color: var(--text-secondary) !important;
+}
+
+.business-list-item-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    color: var(--text-primary) !important;
+    border-radius: 5px;
+    transition: all 0.2s;
+}
+
+.btn-icon:hover {
+    background: var(--button-bg);
+    color: white !important;
+}
+
+/* Mis negocios */
+.mi-negocio-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+}
+
+.mi-negocio-item:hover {
+    border-color: var(--button-bg);
+    box-shadow: var(--card-shadow);
+}
+
+.mi-negocio-imagen {
+    width: 100%;
+    height: 200px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.mi-negocio-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mi-negocio-imagen-placeholder {
+    width: 100%;
+    height: 200px;
+    background: var(--badge-bg);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    color: var(--text-secondary) !important;
+    font-size: 3em;
+}
+
+.mi-negocio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.mi-negocio-header h3 {
+    color: var(--text-primary) !important;
+    font-size: 1.3em;
+}
+
+.mi-negocio-badge {
+    background: var(--badge-bg);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    color: var(--text-primary) !important;
+}
+
+.mi-negocio-details {
+    margin: 15px 0;
+}
+
+.mi-negocio-detail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    color: var(--text-secondary) !important;
+}
+
+.mi-negocio-detail i {
+    color: var(--button-bg) !important;
+    width: 20px;
+}
+
+.mi-negocio-desc {
+    color: var(--text-secondary) !important;
+    line-height: 1.6;
+    margin: 15px 0;
+    padding: 12px;
+    background: var(--bg-primary);
+    border-radius: 8px;
+}
+
+.mi-negocio-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    border-top: 1px solid var(--border-color);
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+.btn-mi-negocio {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s;
+}
+
+.btn-mi-negocio.edit {
+    background: var(--badge-bg);
+    color: var(--text-primary) !important;
+}
+
+.btn-mi-negocio.edit:hover {
+    background: var(--button-bg);
+    color: white !important;
+}
+
+.btn-mi-negocio.delete {
+    background: var(--danger);
+    color: white !important;
+}
+
+.btn-mi-negocio.delete:hover {
+    background: #c82333;
+}
+
+/* Ver negocio */
+.ver-negocio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.ver-negocio-imagen-container {
+    width: 100%;
+    height: 250px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.ver-negocio-imagen {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ver-negocio-imagen-placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--badge-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary) !important;
+}
+
+.ver-negocio-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.ver-negocio-titulo {
+    color: var(--text-primary) !important;
+    font-size: 1.8em;
+    margin: 10px 0;
+}
+
+.ver-negocio-descripcion,
+.ver-negocio-detalles {
+    background: var(--bg-primary);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.ver-negocio-descripcion h3,
+.ver-negocio-detalles h3 {
+    color: var(--text-primary) !important;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.ver-negocio-descripcion p,
+.ver-negocio-detalles p {
+    color: var(--text-secondary) !important;
+    line-height: 1.6;
+}
+
+/* ===== NOTIFICACIONES ===== */
+.notificaciones-panel {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    width: 350px;
+    max-height: 500px;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    z-index: 1000000;
+    display: none;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.notificaciones-panel.active {
+    display: block;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.notificaciones-header {
+    background: var(--header-bg);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.notificaciones-header h3 {
+    margin: 0;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.notificaciones-header h3 i {
+    color: white;
+}
+
+.notificaciones-close {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.notificaciones-close:hover {
+    background: rgba(255,255,255,0.3);
+    transform: rotate(90deg);
+}
+
+.notificaciones-actions {
+    padding: 10px 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.notificaciones-marcar-todas {
+    background: none;
+    border: 1px solid var(--button-bg);
+    color: var(--button-bg);
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.notificaciones-marcar-todas:hover {
+    background: var(--button-bg);
+    color: white;
+}
+
+.notificaciones-lista {
+    max-height: 380px;
+    overflow-y: auto;
+}
+
+.notificacion-item {
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.notificacion-item:hover {
+    background: var(--badge-bg);
+}
+
+.notificacion-item.no-leida {
+    background: rgba(0, 123, 255, 0.05);
+}
+
+.notificacion-icono {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--badge-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--button-bg);
+}
+
+.notificacion-contenido {
+    flex: 1;
+}
+
+.notificacion-titulo {
+    font-weight: bold;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.notificacion-mensaje {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+.notificacion-fecha {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.notificacion-no-leida {
+    position: absolute;
+    top: 20px;
+    right: 15px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--button-bg);
+}
+
+.notificaciones-cargando {
+    padding: 30px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.notificaciones-cargando i {
+    margin-right: 5px;
+}
+
+.notificaciones-vacio {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.notificaciones-vacio i {
+    font-size: 40px;
+    margin-bottom: 10px;
+    opacity: 0.5;
+}
+
+/* Estados de cita */
+.estado-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.estado-pendiente {
+    background: #ffc107;
+    color: #000;
+}
+
+.estado-aceptada {
+    background: #28a745;
+    color: white;
+}
+
+.estado-rechazada {
+    background: #dc3545;
+    color: white;
+}
+
+.estado-sugerida {
+    background: #17a2b8;
+    color: white;
+}
+
+.estado-completada {
+    background: #6c757d;
+    color: white;
+}
+
+.estado-cancelada {
+    background: #dc3545;
+    color: white;
+}
+
+/* Acciones de cita */
+.cita-acciones {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.btn-gestionar {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.btn-gestionar.btn-aceptar {
+    background: #28a745;
+    color: white;
+}
+
+.btn-gestionar.btn-rechazar {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-gestionar.btn-sugerir {
+    background: #17a2b8;
+    color: white;
+}
+
+.btn-gestionar.btn-completar {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-gestionar.btn-cancelar {
+    background: #ffc107;
+    color: #000;
+}
+
+.btn-gestionar:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.cita-motivo {
+    margin-top: 15px;
+    padding: 10px;
+    background: var(--badge-bg);
+    border-radius: 5px;
+    color: var(--text-primary);
+}
+
+/* Mensaje vacío */
+.mensaje-vacio {
+    text-align: center;
+    padding: 50px;
+    color: var(--text-secondary) !important;
+    grid-column: 1/-1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-header h1 {
+        font-size: 1.8em;
+    }
+    
+    .menu-toggle {
+        width: 45px !important;
+        height: 45px !important;
+        font-size: 20px !important;
+    }
+    
+    .notificaciones-btn {
+        width: 45px !important;
+        height: 45px !important;
+        font-size: 18px !important;
+    }
+    
+    .business-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .ver-negocio-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .mi-negocio-actions {
+        flex-direction: column;
+    }
+    
+    .btn-mi-negocio {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .business-list-item {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .notificaciones-panel {
+        width: 300px;
+        right: 10px;
+    }
+}
+
+/* ===== CALENDARIO DE CITAS ===== */
+.calendario-section {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.calendario-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.calendario-header h2 {
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.calendario-leyenda {
+    display: flex;
+    gap: 20px;
+}
+
+.calendario-leyenda span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.leyenda-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+}
+
+.leyenda-color.agendada {
+    background: #4CAF50;
+}
+
+.leyenda-color.recibida {
+    background: #2196F3;
+}
+
+.calendario-container {
+    min-height: 400px;
+}
+
+.calendario-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 400px;
+    color: var(--text-secondary);
+}
+
+.calendario-mes {
+    width: 100%;
+}
+
+.calendario-navegacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendario-navegacion h3 {
+    color: var(--text-primary);
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.btn-mes {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-mes:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.calendario-dias-semana {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.calendario-dias-semana div {
+    text-align: center;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: 10px;
+    font-size: 0.9rem;
+}
+
+.calendario-dias {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.calendario-dia {
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    padding: 8px;
+    min-height: 100px;
+    border: 1px solid var(--border-color);
+}
+
+.calendario-dia.vacio {
+    background: transparent;
+    border: none;
+}
+
+.calendario-dia.hoy {
+    border: 2px solid var(--primary-color);
+}
+
+.dia-numero {
+    display: block;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+}
+
+.citas-container {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.calendario-cita {
+    padding: 4px 6px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+    color: white;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.calendario-cita:hover {
+    transform: scale(1.02);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.calendario-cita.cita-agendada {
+    background: #4CAF50;
+}
+
+.calendario-cita.cita-recibida {
+    background: #2196F3;
+}
+
+.calendario-cita.mas-citas {
+    background: var(--text-secondary);
+    text-align: center;
+}
+
+.calendario-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 400px;
+    color: var(--text-secondary);
+}
+
+.calendario-error i {
+    font-size: 3rem;
+    color: #dc3545;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+    .calendario-dia {
+        min-height: 80px;
+        padding: 5px;
+    }
+    
+    .calendario-cita {
+        font-size: 0.6rem;
+        padding: 2px 4px;
+    }
+    
+    .calendario-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ===== MODAL XL PARA CALENDARIO ===== */
+.modal-xl {
+    max-width: 1200px;
+    width: 95%;
+}
+
+/* ===== CALENDARIO DE CITAS ===== */
+.calendario-leyenda {
+    display: flex;
+    gap: 20px;
+    padding: 0 20px 20px;
+}
+
+.calendario-leyenda span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.leyenda-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+}
+
+.leyenda-color.agendada {
+    background: #4CAF50;
+}
+
+.leyenda-color.recibida {
+    background: #2196F3;
+}
+
+.calendario-container {
+    min-height: 400px;
+    padding: 20px;
+}
+
+.calendario-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 400px;
+    color: var(--text-secondary);
+}
+
+.calendario-mes {
+    width: 100%;
+}
+
+.calendario-navegacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendario-navegacion h3 {
+    color: var(--text-primary);
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.btn-mes {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-mes:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.calendario-dias-semana {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.calendario-dias-semana div {
+    text-align: center;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: 10px;
+    font-size: 0.9rem;
+}
+
+.calendario-dias {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.calendario-dia {
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    padding: 8px;
+    min-height: 100px;
+    border: 1px solid var(--border-color);
+}
+
+.calendario-dia.vacio {
+    background: transparent;
+    border: none;
+}
+
+.calendario-dia.hoy {
+    border: 2px solid var(--primary-color);
+}
+
+.dia-numero {
+    display: block;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+}
+
+.citas-container {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.calendario-cita {
+    padding: 4px 6px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+    color: white;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.calendario-cita:hover {
+    transform: scale(1.02);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.calendario-cita.cita-agendada {
+    background: #4CAF50;
+}
+
+.calendario-cita.cita-recibida {
+    background: #2196F3;
+}
+
+.calendario-cita.mas-citas {
+    background: var(--text-secondary);
+    text-align: center;
+}
+
+.calendario-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 400px;
+    color: var(--text-secondary);
+}
+
+.calendario-error i {
+    font-size: 3rem;
+    color: #dc3545;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+    .modal-xl {
+        width: 100%;
+        margin: 10px;
+    }
+    
+    .calendario-dia {
+        min-height: 80px;
+        padding: 5px;
+    }
+    
+    .calendario-cita {
+        font-size: 0.6rem;
+        padding: 2px 4px;
+    }
+    
+    .calendario-leyenda {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
